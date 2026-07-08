@@ -1,4 +1,4 @@
-# Gravity Shift 🎮
+# Gravity Shift 
 
 A physics-based endless runner built with React Native + Expo — tap to flip gravity and dodge obstacles as long as you can.
 

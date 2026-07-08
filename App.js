@@ -1,20 +1,31 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import HomeScreen from './components/HomeScreen';
+import GameScreen from './components/GameScreen';
+import HowToPlayScreen from './components/HowToPlayScreen';
+import useHighScore from './hooks/useHighScore';
 
 export default function App() {
+  const [screen, setScreen] = useState('home');
+  const { highScore, updateHighScoreIfNeeded } = useHighScore();
+
+  const handleGameOver = (finalScore) => {
+    updateHighScoreIfNeeded(finalScore);
+    setScreen('home');
+  };
+
+  if (screen === 'game') {
+    return <GameScreen onGameOver={handleGameOver} highScore={highScore} />;
+  }
+
+  if (screen === 'howToPlay') {
+    return <HowToPlayScreen onBack={() => setScreen('home')} />;
+  }
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <HomeScreen
+      onStartGame={() => setScreen('game')}
+      onHowToPlay={() => setScreen('howToPlay')}
+      highScore={highScore}
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
